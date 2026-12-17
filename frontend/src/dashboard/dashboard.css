@@ -1,0 +1,215 @@
+/* LAYOUT */
+.app {
+display: grid;
+  grid-template-columns: 276px minmax(0, 1fr) var(--viewer-w, 560px);
+  height: 100%;
+  overflow: hidden;
+}
+
+.side-slot {
+min-height: 0;
+}
+
+.side-slot > div {
+height: 100%;
+}
+
+.viewer-slot {
+position: relative;
+  min-height: 0;
+  min-width: 0;
+}
+
+.resizer {
+position: absolute;
+  left: -3px;
+  top: 0;
+  bottom: 0;
+  width: 7px;
+  cursor: col-resize;
+  z-index: 5;
+}
+
+.resizer:hover,
+.resizer:active {
+background: linear-gradient(90deg, transparent 2px, var(--cobalt) 2px, var(--cobalt) 4px, transparent 4px);
+}
+
+@media (max-width: 1180px) {
+.app {
+grid-template-columns: 252px minmax(0, 1fr);
+}
+
+.viewer-slot {
+display: none;
+}
+
+.app.has-viewer .viewer-slot {
+display: block;
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: min(620px, 100%);
+    z-index: 20;
+    box-shadow: -16px 0 40px rgba(0, 0, 0, 0.3);
+}
+
+.resizer {
+display: none;
+}
+}
+
+@media (max-width: 820px) {
+.app {
+grid-template-columns: minmax(0, 1fr);
+}
+
+.side-slot {
+position: fixed;
+    inset: 0;
+    z-index: 30;
+    display: none;
+    background: rgba(17, 23, 26, 0.45);
+}
+
+.app.menu-open .side-slot {
+display: block;
+}
+
+.side-slot .sidebar {
+width: min(300px, 86vw);
+}
+}
+
+/* Authentication route shell */
+.auth-loading {
+color: #c9cde0;
+  font-size: 14px;
+  letter-spacing: .02em;
+}
+
+.account-pill {
+position: fixed;
+  z-index: 20;
+  top: 10px;
+  right: 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 9px 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--raised);
+  color: var(--ink-2);
+  font-size: 12px;
+  box-shadow: 0 4px 18px #0000000a;
+}
+
+.account-pill button {
+display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 8px;
+  border-radius: 999px;
+  color: var(--ink);
+  background: var(--side);
+}
+
+.account-pill button:hover {
+background: var(--cobalt-tint);
+  color: var(--cobalt-deep);
+}
+
+@media (max-width: 720px) {
+.app {
+grid-template-columns: minmax(0,1fr);
+}
+
+.viewer-slot {
+display:none;
+}
+
+.account-pill {
+top: 7px;
+    right: 8px;
+}
+}
+
+/* Main three-panel shell */
+.app {
+background: linear-gradient(135deg, #000000 0%, #080808 52%, #101010 100%);
+}
+
+/* Account / sign-out pill */
+.account-pill {
+background: rgba(18,18,18,.96);
+  border-color: #383838;
+  color: #dddddd;
+  box-shadow: 0 4px 18px rgba(0,0,0,.35);
+  backdrop-filter: blur(12px);
+}
+
+.account-pill button {
+background: linear-gradient(100deg, #e2e2e2, #a9a9a9);
+  color: #080808;
+}
+
+.account-pill button:hover {
+background: #ffffff;
+  color: #000000;
+}
+
+/* Resize divider */
+.resizer:hover,
+.resizer:active {
+background: linear-gradient(
+    90deg,
+    transparent 2px,
+    #bdbdbd 2px,
+    #bdbdbd 4px,
+    transparent 4px
+  );
+}
+
+@media (max-width: 820px) {
+.side-slot {
+background: rgba(0,0,0,.72);
+}
+}
+
+.account-pill {
+padding: 5px;
+  background: #111111;
+  border: 1px solid #303030;
+  border-radius: 50%;
+}
+
+.account-pill .logout-icon {
+width: 36px;
+  height: 36px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #e2e2e2, #a9a9a9);
+  color: #080808;
+  cursor: pointer;
+}
+
+.account-pill .logout-icon:hover {
+background: #ffffff;
+}
+
+.auth-loading {
+min-height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #050505;
+  color: #d6d6d6;
+  font-size: 14px;
+  letter-spacing: 0.3px;
+}

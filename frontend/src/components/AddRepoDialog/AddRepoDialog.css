@@ -1,0 +1,191 @@
+/* DIALOG */
+.scrim {
+position: fixed;
+  inset: 0;
+  background: rgba(17, 23, 26, 0.5);
+  display: grid;
+  place-items: center;
+  z-index: 50;
+  padding: 16px;
+}
+
+.dialog {
+width: min(480px, 100%);
+  background: var(--raised);
+  border-radius: 12px;
+  padding: 18px 20px 18px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  animation: pop 0.14s ease-out;
+}
+
+.dialog-head {
+display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.dialog h2 {
+margin: 0;
+  font-size: 18px;
+  letter-spacing: -0.01em;
+}
+
+.seg {
+display: flex;
+  gap: 2px;
+  padding: 3px;
+  background: var(--side);
+  border-radius: 9px;
+  margin-bottom: 14px;
+}
+
+.seg button {
+flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 30px;
+  border-radius: 7px;
+  color: var(--ink-2);
+  font-weight: 500;
+  font-size: 13.5px;
+}
+
+.seg button.on {
+background: var(--raised);
+  color: var(--ink);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+}
+
+.text-input {
+width: 100%;
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  font-family: var(--mono);
+  font-size: 13px;
+  outline: none;
+}
+
+.text-input:focus {
+border-color: var(--cobalt);
+  box-shadow: 0 0 0 3px var(--cobalt-tint);
+}
+
+.drop {
+display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 76px;
+  border: 1.5px dashed var(--line);
+  border-radius: 9px;
+  color: var(--ink-2);
+  cursor: pointer;
+}
+
+.drop:hover,
+.drop:focus-within {
+border-color: var(--cobalt);
+  color: var(--cobalt-deep);
+  background: var(--cobalt-tint);
+}
+
+.drop input {
+position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.help {
+margin: 9px 0 0;
+  font-size: 13px;
+  color: var(--ink-3);
+}
+
+.form-error {
+margin: 10px 0 0;
+  padding: 8px 11px;
+  border-radius: 7px;
+  background: var(--bad-tint);
+  color: #7d2217;
+  font-size: 13.5px;
+}
+
+.dialog-actions {
+display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+/* Add repository dialog */
+.scrim {
+background: rgba(0,0,0,.72);
+}
+
+.dialog {
+background: linear-gradient(145deg, #191919, #0c0c0c);
+  border: 1px solid #353535;
+  color: #eeeeee;
+  box-shadow: 0 20px 60px rgba(0,0,0,.65);
+}
+
+.dialog h2 {
+color: #ffffff;
+}
+
+.seg {
+background: #080808;
+}
+
+.seg button {
+color: #aaaaaa;
+}
+
+.seg button.on {
+background: #292929;
+  color: #ffffff;
+  box-shadow: 0 1px 3px rgba(0,0,0,.5);
+}
+
+.text-input {
+background: #080808;
+  color: #eeeeee;
+  border-color: #353535;
+}
+
+.text-input::placeholder {
+color: #777777;
+}
+
+.text-input:focus {
+border-color: #bdbdbd;
+  box-shadow: 0 0 0 3px rgba(220,220,220,.08);
+}
+
+.drop {
+border-color: #444444;
+  color: #bdbdbd;
+}
+
+.drop:hover,
+.drop:focus-within {
+border-color: #bdbdbd;
+  color: #ffffff;
+  background: rgba(255,255,255,.06);
+}
+
+.help {
+color: #888888;
+}
+
+.form-error {
+background: #321c1f;
+  color: #ffaaaa;
+}

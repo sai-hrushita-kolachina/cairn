@@ -1,0 +1,176 @@
+.md > :first-child {
+margin-top: 0;
+}
+
+.md > :last-child {
+margin-bottom: 0;
+}
+
+.md p {
+margin: 0 0 12px;
+  max-width: 68ch;
+}
+
+.md ul,
+.md ol {
+margin: 0 0 12px 20px;
+  max-width: 68ch;
+}
+
+.md ul {
+list-style: disc;
+}
+
+.md ol {
+list-style: decimal;
+}
+
+.md li {
+margin: 3px 0;
+  padding-left: 2px;
+}
+
+.md h1,
+.md h2,
+.md h3,
+.md h4 {
+margin: 20px 0 8px;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+.md h1 {
+font-size: 20px;
+}
+
+.md h2 {
+font-size: 17.5px;
+}
+
+.md h3,
+.md h4 {
+font-size: 15.5px;
+}
+
+.md :not(pre) > code {
+font-size: 12.8px;
+  background: var(--side);
+  padding: 1px 6px;
+  border-radius: 5px;
+}
+
+.md a {
+color: var(--cobalt-deep);
+  text-underline-offset: 3px;
+}
+
+.md table {
+border-collapse: collapse;
+  margin: 0 0 14px;
+  font-size: 13.5px;
+  display: block;
+  overflow-x: auto;
+}
+
+.md th,
+.md td {
+border: 1px solid var(--line);
+  padding: 6px 10px;
+  text-align: left;
+}
+
+.md th {
+background: var(--side);
+}
+
+.md blockquote {
+margin: 0 0 12px;
+  padding-left: 12px;
+  border-left: 3px solid var(--line);
+  color: var(--ink-2);
+}
+
+.codeblock {
+margin: 0 0 14px;
+  border-radius: 9px;
+  overflow: hidden;
+  background: var(--specimen);
+  max-width: 100%;
+}
+
+.codeblock-bar {
+display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 6px 4px 14px;
+  background: var(--specimen-2);
+  color: #8d9b94;
+  font-size: 12px;
+  font-family: var(--mono);
+}
+
+.codeblock-bar .ghost-btn {
+color: #8d9b94;
+}
+
+.codeblock-bar .ghost-btn:hover {
+background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+}
+
+.codeblock pre {
+margin: 0;
+  padding: 12px 14px;
+  overflow-x: auto;
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+
+.codeblock code.hljs {
+background: none;
+  padding: 0;
+}
+
+/* Markdown and citations */
+.md :not(pre) > code {
+background: #242424;
+  color: #ededed;
+}
+
+.md a {
+color: #dedede;
+}
+
+.md th {
+background: #202020;
+}
+
+.md th,
+.md td {
+border-color: #383838;
+}
+
+.md blockquote {
+border-left-color: #777777;
+  color: #bdbdbd;
+}
+
+/* Code blocks and syntax viewer */
+.codeblock {
+background: #050505;
+  border: 1px solid #252525;
+}
+
+.codeblock-bar {
+background: #111111;
+  color: #999999;
+}
+
+.codeblock-bar .ghost-btn {
+color: #999999;
+}
+
+.codeblock-bar .ghost-btn:hover {
+background: rgba(255,255,255,.08);
+  color: #ffffff;
+}

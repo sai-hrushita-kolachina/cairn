@@ -1,0 +1,320 @@
+/* CODE VIEWER ("SPECIMEN") */
+.viewer {
+height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--specimen);
+  color: var(--code-ink);
+  min-width: 0;
+  min-height: 0;
+}
+
+.viewer.empty {
+align-items: center;
+  justify-content: center;
+}
+
+.viewer-empty {
+max-width: 270px;
+  text-align: center;
+  color: #7e8c85;
+  font-size: 13.5px;
+  padding: 20px;
+}
+
+.viewer-empty-title {
+color: #b6c2bb;
+  font-weight: 600;
+  margin: 0 0 6px;
+  font-size: 15px;
+}
+
+.tabs {
+display: flex;
+  background: #0c1114;
+  overflow-x: auto;
+  flex: none;
+  scrollbar-width: thin;
+}
+
+.tab {
+display: flex;
+  align-items: center;
+  border-right: 1px solid var(--specimen-line);
+  color: #7e8c85;
+  flex: none;
+  max-width: 220px;
+}
+
+.tab.on {
+background: var(--specimen);
+  color: #fff;
+  box-shadow: inset 0 -2px 0 var(--cobalt);
+}
+
+.tab-name {
+padding: 9px 4px 9px 14px;
+  font-size: 12.5px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tab-close {
+display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  margin-right: 6px;
+  border-radius: 4px;
+  color: inherit;
+  opacity: 0.6;
+}
+
+.tab-close:hover {
+background: rgba(255, 255, 255, 0.1);
+  opacity: 1;
+}
+
+.viewer-bar {
+display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px 6px 14px;
+  border-bottom: 1px solid var(--specimen-line);
+  font-size: 12.5px;
+  flex: none;
+}
+
+.crumbs {
+flex: 1;
+  min-width: 0;
+  direction: rtl;
+  text-align: left;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--mono);
+  color: #aab7b0;
+}
+
+.viewer-bar .meta {
+color: #6c7a73;
+  white-space: nowrap;
+}
+
+.outline {
+max-height: 220px;
+  overflow: auto;
+  background: var(--specimen-2);
+  border-bottom: 1px solid var(--specimen-line);
+  padding: 4px;
+  flex: none;
+}
+
+.outline button {
+display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: #c4cfc9;
+}
+
+.outline button:hover {
+background: rgba(255, 255, 255, 0.07);
+}
+
+.outline .kind {
+color: #8ea4ff;
+  min-width: 56px;
+}
+
+.outline .ln {
+margin-left: auto;
+  color: var(--code-dim);
+}
+
+.code {
+flex: 1;
+  overflow: auto;
+  min-height: 0;
+}
+
+.code pre {
+margin: 0;
+  padding: 10px 0 40px;
+  font-size: 12.5px;
+  line-height: 1.65;
+  min-width: max-content;
+}
+
+.line {
+display: flex;
+  padding-right: 20px;
+}
+
+.line code {
+white-space: pre;
+  flex: 1;
+  background: none;
+  padding: 0;
+}
+
+.gutter {
+flex: none;
+  width: 54px;
+  padding-right: 14px;
+  text-align: right;
+  color: var(--code-dim);
+  user-select: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.line.hit {
+background: rgba(88, 120, 255, 0.16);
+  box-shadow: inset 3px 0 0 #6c86ff;
+}
+
+.line.hit .gutter {
+color: #a9b8ff;
+}
+
+.line.first {
+animation: flash 1.4s ease-out 1;
+}
+
+.viewer-msg {
+display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 18px;
+  color: #7e8c85;
+  font-family: var(--sans);
+}
+
+.viewer-msg.err {
+color: #ff9b8c;
+}
+
+/* Right-side file viewer */
+.viewer {
+background: #0d1117;
+  color: #e1e1e1;
+}
+
+.viewer.empty {
+background: #0d1117;
+}
+
+.viewer-empty {
+color: #888888;
+}
+
+.viewer-empty-title {
+color: #e1e1e1;
+}
+
+.tabs {
+background: #111821;
+}
+
+.tab {
+border-right-color: #252525;
+  color: #858585;
+}
+
+.tab.on {
+background: #0d1117;
+  color: #ffffff;
+  box-shadow: inset 0 -2px 0 #d0d0d0;
+}
+
+.tab-close:hover {
+background: rgba(255,255,255,.12);
+}
+
+.viewer-bar {
+border-bottom-color: #292929;
+}
+
+.crumbs {
+color: #bcbcbc;
+}
+
+.viewer-bar .meta {
+color: #777777;
+}
+
+.outline {
+background: #111111;
+  border-bottom-color: #292929;
+}
+
+.outline button {
+color: #d0d0d0;
+}
+
+.outline button:hover {
+background: rgba(255,255,255,.07);
+}
+
+.outline .kind {
+color: #c8c8c8;
+}
+
+.outline .ln {
+color: #777777;
+}
+
+.gutter {
+color: #707070;
+}
+
+.line.hit {
+background: rgba(220,220,220,.10);
+  box-shadow: inset 3px 0 0 #c4c4c4;
+}
+
+.line.hit .gutter {
+color: #eeeeee;
+}
+
+.viewer-msg {
+color: #858585;
+}
+
+.viewer-msg.err {
+color: #e6a0a0;
+}
+
+.viewer,
+.viewer.empty {
+background: #0d1117;
+}
+
+.tabs {
+background: #111821;
+}
+
+.tab.on {
+background: #0d1117;
+}
+
+
+/* Hide horizontal and vertical scrollbars */
+.viewer,
+.viewer * {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.viewer::-webkit-scrollbar,
+.viewer *::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
